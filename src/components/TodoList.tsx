@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import TodoItem from './TodoItem'
+import AddTodo from './AddTodo'
 
 interface Todo {
   id: string
@@ -46,15 +48,9 @@ export default function TodoList() {
       <div className="p-6">
         <h2 className="text-xl font-semibold text-gray-800 mb-4">My Todos</h2>
 
-        {/* Placeholder: AddTodo component will be integrated here */}
-        <div className="mb-4 p-3 border-2 border-dashed border-gray-300 rounded-lg text-center text-gray-500">
-          <p className="text-sm">📝 AddTodo component placeholder</p>
-          <button
-            onClick={() => addTodo(`Todo ${todos.length + 1}`)}
-            className="mt-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm"
-          >
-            + Add Sample Todo
-          </button>
+        {/* AddTodo Component */}
+        <div className="mb-4">
+          <AddTodo onAdd={addTodo} />
         </div>
 
         {/* Filter Tabs */}
@@ -82,34 +78,12 @@ export default function TodoList() {
             </li>
           ) : (
             filteredTodos.map((todo) => (
-              // Placeholder: TodoItem component will be integrated here
-              <li
+              <TodoItem
                 key={todo.id}
-                className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200"
-              >
-                <input
-                  type="checkbox"
-                  checked={todo.completed}
-                  onChange={() => toggleTodo(todo.id)}
-                  className="w-5 h-5 text-blue-500 rounded focus:ring-blue-400"
-                />
-                <span
-                  className={`flex-1 ${
-                    todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
-                  }`}
-                >
-                  {todo.text}
-                </span>
-                <button
-                  onClick={() => deleteTodo(todo.id)}
-                  className="text-red-400 hover:text-red-600 transition-colors"
-                >
-                  ✕
-                </button>
-                <span className="text-xs text-gray-400">
-                  {/* TodoItem placeholder */}
-                </span>
-              </li>
+                todo={todo}
+                onToggle={toggleTodo}
+                onDelete={deleteTodo}
+              />
             ))
           )}
         </ul>

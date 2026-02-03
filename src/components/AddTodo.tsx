@@ -1,55 +1,36 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useState } from "react"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Plus } from "lucide-react"
 
 interface AddTodoProps {
-  onAdd: (text: string) => void;
+  onAdd: (text: string) => void
 }
 
 export function AddTodo({ onAdd }: AddTodoProps) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("")
 
-  const handleSubmit = (e?: FormEvent) => {
-    e?.preventDefault();
-    const trimmedText = text.trim();
-    if (!trimmedText) return;
-    
-    onAdd(trimmedText);
-    setText('');
-  };
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleSubmit();
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (text.trim()) {
+      onAdd(text.trim())
+      setText("")
     }
-  };
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-3 w-full max-w-2xl mx-auto">
-      <input
+    <form onSubmit={handleSubmit} className="flex gap-2">
+      <Input
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={handleKeyDown}
-        placeholder="What needs to be done?"
-        className="flex-1 px-4 py-3 text-base rounded-lg border border-gray-300 
-                   bg-white shadow-sm transition-all duration-200
-                   placeholder:text-gray-400
-                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-                   hover:border-gray-400"
-        autoFocus
+        placeholder="Add a new todo..."
+        className="flex-1"
       />
-      <button
-        type="submit"
-        disabled={!text.trim()}
-        className="px-6 py-3 text-base font-medium rounded-lg
-                   bg-blue-600 text-white shadow-sm
-                   transition-all duration-200
-                   hover:bg-blue-700 hover:shadow-md
-                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-                   disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600 disabled:hover:shadow-sm"
-      >
+      <Button type="submit" disabled={!text.trim()}>
+        <Plus className="h-4 w-4 mr-2" />
         Add
-      </button>
+      </Button>
     </form>
-  );
+  )
 }
