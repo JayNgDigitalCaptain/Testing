@@ -1,16 +1,10 @@
 import { useState } from 'react'
-import TodoItem from './TodoItem'
-import AddTodo from './AddTodo'
-
-interface Todo {
-  id: string
-  text: string
-  completed: boolean
-}
+import { TodoItem, type Todo } from './TodoItem'
+import { AddTodo } from './AddTodo'
 
 type FilterType = 'all' | 'active' | 'completed'
 
-export default function TodoList() {
+export function TodoList() {
   const [todos, setTodos] = useState<Todo[]>([])
   const [filter, setFilter] = useState<FilterType>('all')
 
